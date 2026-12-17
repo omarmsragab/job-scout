@@ -1,0 +1,12 @@
+requests
+pyyaml
+python-docx
+beautifulsoup4
+fastapi
+uvicorn
+jinja2
+python-multipart
+pytest
+httpx
+ruamel.yaml
+pypdf

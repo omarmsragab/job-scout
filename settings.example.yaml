@@ -1,0 +1,134 @@
+database: jobs.db
+
+resume:
+  label: main
+  path: resumes/resume.docx
+
+scraping:
+  request_delay_seconds: 0.5
+  min_listing_ratio: 0.5
+
+link_check:
+  recheck_days: 7
+  max_per_run: 150
+  dead_strikes_to_close: 2
+
+scoring:
+  backend: claude_cli
+  model: sonnet
+  max_per_run: 500
+  priorities: [high, medium]
+  routing:
+    high: claude
+    medium: claude
+    low: claude
+  local:
+    backend: ollama
+    model: gpt-oss:20b
+    url: http://localhost:11434
+    num_ctx: 12288
+    think: low
+    timeout_seconds: 600
+    concurrency: 1
+    calibrate:
+      scale: 0.727
+      offset: -6.4
+  concurrency: 3
+  timeout_seconds: 240
+  claude_cli_path: null
+
+# Replace these example details with your own before scoring jobs.
+candidate:
+  languages: English only. Does not speak French.
+  home_base: Toronto, ON
+  work_preference: >-
+    Remote first. Hybrid is acceptable in or near Toronto. On-site only roles,
+    or hybrid roles outside that area, are not acceptable.
+  target_roles: >-
+    Project Management, Program Management and similar.
+
+# An empty list disables the city-based location pre-filter.
+location:
+  allowed_places: []
+
+priority:
+  title_high:
+    - project manager
+    - program manager
+    - project lead
+    - delivery manager
+    - scrum master
+    - pmo
+  title_medium:
+    - coordinator
+    - operations
+    - portfolio
+    - transformation
+    - business analyst
+    - consultant
+    - implementation
+    - delivery
+    - project
+    - program
+  title_low:
+    - intern
+    - entry level
+    - entry-level
+    - early career*
+    - new grad*
+    - recent grad*
+    - graduate program
+    - co-op
+    - coop
+    - student
+    - summer
+    - teller
+    - cashier
+    - driver
+    - mechanic
+    - nurse
+    - pharmac*
+    - warehouse
+    - labourer
+    - electrician
+    - welder
+    - apprentice
+    - store manager
+    - sales representative
+  resume_keywords:
+    - pmp
+    - scrum
+    - agile
+    - waterfall
+    - budget
+    - forecast
+    - risk management
+    - stakeholder
+    - vendor management
+    - ms project
+    - roadmap
+    - project plan
+    - scope
+    - estimat*
+  medium_keyword_hits: 5
+  high_keyword_hits: 9
+
+tracking:
+  daily_goal: 3
+
+apply_ranking:
+  min_fit: 55
+  fit: 60
+  posted_2_days: 15
+  posted_7_days: 10
+  posted_14_days: 5
+  reposted: 10
+  back_online: 3
+  closes_3_days: 12
+  closes_7_days: 8
+  closes_14_days: 3
+  remote: 5
+  hybrid: 2
+
+cover_letter:
+  model: sonnet
